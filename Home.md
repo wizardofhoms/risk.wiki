@@ -7,7 +7,6 @@ instructions are reproduced in the documentation, it will be mentioned when the 
 
 ------
 
-* [Glossary](./Glossary)
 * [Software used](./Software-Used)
 * [Installation](./Installation)
 * [Usage tutorial](./Usage-Tutorial)
