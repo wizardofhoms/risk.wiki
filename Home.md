@@ -1,1 +1,16 @@
-Welcome to the risk wiki!
+
+The documentation for the dom0 `risk` CLI is provided here, and differs from the `risks` [documentation](https://github.com/wizardofhoms/risks).
+Make sure that you have a working vault VM, with the `risks` CLI in it.
+
+Note that some of the software used by the `dom0` CLI is optional (eg. custom VMs), and while installation
+instructions are reproduced in the documentation, it will be mentioned when the tool is optional or not.
+
+------
+
+* [Glossary](./Glossary)
+* [Software used](./Software-Used)
+* [Installation](./Installation)
+* [Usage tutorial](./Usage-Tutorial)
+* [Additional workflows](./Additional-Workflows)
+* [Command-line API](./Command-Line-API)
+* [Development](./Development)
