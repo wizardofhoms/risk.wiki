@@ -8,6 +8,7 @@ instructions are reproduced in the documentation, it will be mentioned when the 
 ------
 
 * [Software used](./Software-Used)
+* [Components workflow](./Components-Workflow)
 * [Installation](./Installation)
 * [Usage tutorial](./Usage-Tutorial)
 * [Additional workflows](./Additional-Workflows)
