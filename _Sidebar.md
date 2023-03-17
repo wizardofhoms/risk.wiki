@@ -1,6 +1,7 @@
 
 ### [Software used](./Software-Used)
 ### [Installation](./Installation)
+### [Setup](./Software-Setup)
 ### [Usage tutorial](./Usage-Tutorial)
 ### [Additional workflows](./Additional-Workflows)
 ### [Command-line API](./Command-Line-API)

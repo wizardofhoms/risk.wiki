@@ -41,7 +41,7 @@ See [here](https://github.com/rustybird/qubes-app-split-browser#installation) fo
 
 ## Qubes-task
 
-The `qubes-task` package (developped and maintained by [unman]()) provides various pre-set qubes
+The [qubes-task](https://qubes.3isec.org/tasks.html) package (developped and maintained by [unman](https://github.com/unman)) provides various pre-set qubes
 to be installed for various tasks (cached updates, gpg backends, pre-set VPNs, mailing, etc). 
 
 Some of the features of the `risk` dom0 CLI (`risk vpn` commands, for instance) heavily rely
