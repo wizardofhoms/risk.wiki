@@ -39,7 +39,7 @@ In dom0, the device notation is `<qube-name>:<partition>`, for example `sys-usb:
 a device named `sda` (and its first partition, `sda1`) is currently attached to the `sys-usb` qube. 
 
 For the following example, we assume that:
-- The [hush device encrypted partition](https://github.com/wizardofhoms/risks/wiki/#sdcard-and-keys) is `sys-usb:sda1`.
+- The [hush device encrypted partition](https://github.com/wizardofhoms/risks/wiki/Components-And-Roles#sdcard-and-keys) is `sys-usb:sda1`.
 - The backup device is `sys-usb:sdb1`.
 
 We first set those values as our defaults:
@@ -88,6 +88,5 @@ The same types of settings apply to our browsing VMs, including the `split-brows
 ```
 # Split-browser backend
 risk config set SPLIT_BROWSER split-backend
-risk config set SPLIT_BROWSER_TEMPLATE split-backend
 ```
 
