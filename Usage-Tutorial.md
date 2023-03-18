@@ -2,30 +2,49 @@
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
+    - [The ~/.risk directory](#the-risk-directory)
     - [Attaching devices to the vault](#attaching-devices-to-the-vault)
         - [Attaching](#attaching)
         - [Detaching](#detaching)
     - [Creating identities in Vault](#creating-identities-in-vault)
-    - [Creating identities base infrastructure](#creating-identities-base-infrastructure)
+    - [Creating the identity base qubes](#creating-the-identity-base-qubes)
     - [Daily usage](#daily-usage)
     - [Managing identity qubes](#managing-identity-qubes)
     - [Creating network qubes](#creating-network-qubes)
     - [Managing network qubes](#managing-network-qubes)
+    - [Creating and deleting entire identities](#creating-and-deleting-entire-identities)
+
+## The ~/.risk directory
+
+Run the `risk` CLI tool once:
+```
+master@dom0 $ risk
+risk  .  Creating RISK directory in /home/user/.risk
+risk  .  Writing default configuration file to /home/user/.risk/config.ini
+```
+
+At the root `~/.risk/`: 
+- The `config.ini` file stores all options with `risk config` commands.
+- The `identities/` directory stores data for each identity (default activity qubes, etc)
+
+At this point you should have read the [software setup](./Software-Setup) page for various configurations,
+which also serves as a small intro to the tool. 
 
 ## Attaching devices to the vault
 
 ### Attaching
-Before creating and using identities we must open our hush device in the vault.
+Before creating and using identities we open our hush device in the vault.
 Several ways of doing this exist.
 
-If you know by advance the hush device dom0 notation, and that it will not change:
+If you know by advance the hush device dom0 notation, and that it will not change
+(eg. if you have a device permanently inserted in the computer) you can preset it
+and use the command without any further argument.
 ```
 master@dom0 $ risk config set SDCARD_BLOCK sys-usb:sda1
 master@dom0 $ risk hush attach
 risk (*) Block sys-usb:sda1 has been attached to vault
 ```
-
-If you want to attach a specific hush device (auto completed), not saved in the config:
+If you want to attach a specific hush device (auto completed), not used by the config:
 ```
 master@dom0 $ risk hush attach sys-usb:sda1 vault       # 'vault' is the name of the vault qube
 risk (*) Block sys-usb:sda1 has been attached to vault
@@ -83,14 +102,118 @@ an added `--vault-only` flag to skip creation of identity qubes. The following w
 - No expiration date of the GPG subkeys.
 ```
 master@dom0 $ risk identity create PrimeWizard --mail proton.me --vault-only
+... spawns at terminal in VAULT_VM with the identity generation process ...
 ```
 
-## Creating identities base infrastructure
+Now that we have an identity, we can use some shortcut commands to identity usage in vault:
+```
+master@dom0 $ risk identity open PrimeWizard
+risk  .  Opening identity PrimeWizard
+... Spawns a terminal in vault to open identity ...
+risk  .  Identity PrimeWizard is active
+
+master@dom0 $ risk identity close
+risk  .  Closing identity PrimeWizard
+... Spawns a terminal in vault to close identity ...
+risk  .  Identity PrimeWizard is closed
+...
+```
+Other `identity` subcommands are geared toward the identity qubes and dom0 settings.
+<!-- TODO: Update should disappear if vault subcommand is shelled out. -->
+(In the future, commands having only an influence on vault will probably be entirely shelled-out)
+
+
+## Creating the identity base qubes 
+
+Run `identity equip <identity>` to create some base qubes to be used when this identity is unlocked:
+```
+master@dom0 $ risk identity equip PrimeWizard
+risk  .  Creating qubes for identity PrimeWizard
+
+ network [W] Global identity qubes settings
+ network  .  VM prefix:    PrimeWizard
+ network  .  Label:        orange
+
+ network [W] Creating network VMs
+ network  .  New TOR gateway qube
+ network  .  Name:      PrimeWizard-gw
+ network  .  Netvm:     sys-net
+ network  .  Template:  whonix-gw-16
+
+     web [W] Creating browsing VMs
+     web  .  New browser VM
+     web  .  Name:       PrimeWizard-web
+     web  .  Netvm:      PrimeWizard-gw
+     web  .  Template:   whonix-ws-16
+
+     web (*) Successfully initialized infrastructure for identity PrimeWizard
+```
+
+The command above will create some qubes only if their required settings are 
+either set in the configuration file, or if they are provided as command flags.
+Some values have defaults, such as the name of Whonix templates, and this is why
+the command ran without interrupting.
+
+- All qubes created for this identity will be of orange color (until further change).
+- All qubes created will be prefixed with `PrimeWizard`, eg. `PrimeWizard-vpn`.
+- We created a new and dedicated Tor gateway, used by all machines of the identity (until further change.
+- We also created an AppVM marked template for dispVMs, based on the default `WHONIX_WS_TEMPLATE` setting.
+
+We can as quickly delete all the qubes and their related settings for the identity:
+```
+master@dom0 $ risk identity nake PrimeWizard
+risk [W] Stopping machines of identity PrimeWizard
+risk  .  Removing identity bookmarks from split-backend
+
+risk [W] Deleting identity VMs
+risk  .  Deleting VM PrimeWizard-web
+risk  .  Deleting VM PrimeWizard-gw
+```
+
+Here are other examples of commands to equip an existing identity, that you can try without risk. 
+Note that some options are common with the `risk identity create` command, shown further below.
+```
+risk identity equip --prefix PM --label red
+risk identity equip --no-gw 
+risk identity equip --clone-gw-from sys-whonix
+```
 
 ## Daily usage
 
+The most practical and simple workflow for everything from starting, 
+using and to stopping an identity and closing devices is this:
+```
+risk hush attach
+risk identity start PrimeWizard
+... Use primewizard either through its VMs, vault stuff, etc...
+risk identity stop
+... Shutdowns all running qubes of the identity, closes the identity in vault ...
+risk hush detach
+... Unmounts the hush device ...
+```
+
 ## Managing identity qubes
+
+The `risk qube` command allows users to either:
+- Add qubes to the identity, that is tagging them with the identity, 
+  assigning them the identity netvm if needed, and with various flag options.
+- Delete qubes belonging to this identity.
+- Update any qube with their Salt formulas.
+- Enabling/disabling qubes belonging to the user for autostart when `risk identity start`.
+- Possibly various other things.
+
+```
+master@dom0 $ risk qube add identity-dev --enable
+risk  .  Qube is networked. Updating its network VM
+risk  .  Setting network VM to PrimeWizard-gw
+risk  .  Enabling VM msg to autostart
+risk (*) Successfully set VM msg  as belonging to identity PrimeWizard
+```
 
 ## Creating network qubes
 
+
 ## Managing network qubes
+
+
+## Creating and deleting entire identities
