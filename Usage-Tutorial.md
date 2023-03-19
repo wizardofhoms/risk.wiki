@@ -213,6 +213,39 @@ risk  .  Enabling VM msg to autostart
 risk (*) Successfully set VM msg  as belonging to identity PrimeWizard
 ```
 
+Or we can first add a qube (tag it with identity and change its NetVM if needed),
+and enable it for autostart in a separate command:
+```
+master@dom0 $ risk qube add identity-dev 
+risk  .  Qube is networked. Updating its network VM
+risk  .  Setting network VM to PrimeWizard-gw
+risk (*) Successfully set qube identity-dev as belonging to identity PrimeWizard
+
+master@dom0 $ risk qube enable identity-dev 
+risk  .  Enabling VM identity-dev to autostart
+```
+
+Finally, we can disable a qube from autostarting when the identity is started, or delete the qube altogether.
+```
+master@dom0 $ risk qube disable identity-dev 
+risk  .  Disabling VM PrimeWizard-gw
+
+master@dom0 $ risk qube delete identity-dev 
+risk  .  Deleting qube identity-dev
+This will completely remove the selected VM(s)...
+  identity-dev
+Are you sure? [y/N] y
+risk  .  Deleted qube identity-dev
+```
+
+> Note that it's not possible to simply "unmark this qube" (keep it, but without belonging to an identity), as
+> some qubes added to an identity might have had a different netVM in the past, which we don't know anymore.
+> You can achieve the following action like this:
+```
+qvm-prefs identity-dev netvm None
+qvm-tags identity-dev del PrimeWizard
+```
+
 ## Creating network qubes
 
 
