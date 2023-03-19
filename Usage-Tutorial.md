@@ -102,7 +102,10 @@ an added `--vault-only` flag to skip creation of identity qubes. The following w
 - No expiration date of the GPG subkeys.
 ```
 master@dom0 $ risk identity create PrimeWizard --mail proton.me --vault-only
+identity  .  Creating identity in vault
 ... spawns at terminal in VAULT_VM with the identity generation process ...
+identity  .  Skipping infrastructure setup
+identity (*) Successfully created identity PrimeWizard 
 ```
 
 Now that we have an identity, we can use some shortcut commands to identity usage in vault:
@@ -173,9 +176,9 @@ risk  .  Deleting VM PrimeWizard-gw
 Here are other examples of commands to equip an existing identity, that you can try without risk. 
 Note that some options are common with the `risk identity create` command, shown further below.
 ```
-risk identity equip --prefix PM --label red
-risk identity equip --no-gw 
-risk identity equip --clone-gw-from sys-whonix
+risk identity equip --prefix PM --label red     # all qubes will be red and named 'PM-vpn', 'PM-tor', etc.
+risk identity equip --no-gw                     # Don't create a TOR gateway qube.
+risk identity equip --clone-gw-from sys-whonix  # Clone sys-whonix and use it as the identity Tor gateway.
 ```
 
 ## Daily usage
