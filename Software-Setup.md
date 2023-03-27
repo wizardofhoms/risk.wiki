@@ -84,9 +84,30 @@ Overriding these values is possible when using some `risk` commands, as will be 
 
 ### Browsers
 
-The same types of settings apply to our browsing VMs, including the `split-browser` backend:
+The same types of settings apply to our browsing VMs, including the `split-browser` backend,
+which is needed by the `risk url` (bookmark management commands) and related functionality.
+```
+risk get SPLIT_BROWSER
+risk get SPLIT_BROWSER_TEMPLATE
+```
+The `risks` CLI behaves as follows when creating identities:
+1) **Neither `SPLIT_BROWSER_TEMPLATE` nor `SPLIT_BROWSER` values are set**: When creating an identity, no split-browser 
+ backend will be created or cloned, and all further usage of the identity will not use split-browser functionality.
+2) **Only `SPLIT_BROWSER_TEMPLATE` is set**: When creating the identity, `risks` will create a split-backend from this
+ template, and will set the `SPLIT_BROWSER` config value, so that subsequent identities also use this backend.
+3) **Only `SPLIT_BROWSER` is set**: When creating the identity, no new split-backend will be created, and this one
+ will be used instead.
+
+Accordingly, you might have an existing and working split-browser AppVM, ideally one that is dedicated
+only to identities managed by `risks` (the bookmarks file will be regularly written/removed to/from the vault).
 ```
 # Split-browser backend
 risk config set SPLIT_BROWSER split-backend
+```
+
+Alternatively, if you followed the [split-browser install instructions](./Installation#split-browser), you should have a template 
+set up for split-browser clients/backends. Supposing the template for the backend is named `template-split-backend`:
+```
+risk config set SPLIT_BROWSER_TEMPLATE template-split-backend
 ```
 

@@ -23,10 +23,7 @@ risk  .  Creating RISK directory in /home/user/.risk
 risk  .  Writing default configuration file to /home/user/.risk/config.ini
 ```
 
-At the root `~/.risk/`: 
-- The `config.ini` file stores all options with `risk config` commands.
-- The `identities/` directory stores data for each identity (default activity qubes, etc)
-
+At the root `~/.risk/`, the `config.ini` file stores all options with `risk config` commands.
 At this point you should have read the [software setup](./Software-Setup) page for various configurations,
 which also serves as a small intro to the tool. 
 
@@ -68,6 +65,7 @@ Similar commands exist for backup devices;
 master@dom0 $ risk backup attach
 master@dom0 $ risk backup attach sys-usb:sdb1 vault
 master@dom0 $ risk backup detach
+master@dom0 $ risk backup detach sys-usb:sdb1
 ```
 
 ### Detaching
@@ -209,8 +207,8 @@ The `risk qube` command allows users to either:
 master@dom0 $ risk qube add identity-dev --enable
 risk  .  Qube is networked. Updating its network VM
 risk  .  Setting network VM to PrimeWizard-gw
-risk  .  Enabling VM msg to autostart
-risk (*) Successfully set VM msg  as belonging to identity PrimeWizard
+risk  .  Enabling VM identity-dev to autostart
+risk (*) Successfully set VM identity-dev as belonging to identity PrimeWizard
 ```
 
 Or we can first add a qube (tag it with identity and change its NetVM if needed),
@@ -228,7 +226,7 @@ risk  .  Enabling VM identity-dev to autostart
 Finally, we can disable a qube from autostarting when the identity is started, or delete the qube altogether.
 ```
 master@dom0 $ risk qube disable identity-dev 
-risk  .  Disabling VM PrimeWizard-gw
+risk  .  Disabling VM identity-dev 
 
 master@dom0 $ risk qube delete identity-dev 
 risk  .  Deleting qube identity-dev
