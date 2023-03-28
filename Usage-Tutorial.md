@@ -1,21 +1,4 @@
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-    - [The ~/.risk directory](#the-risk-directory)
-    - [Attaching devices to the vault](#attaching-devices-to-the-vault)
-        - [Attaching](#attaching)
-        - [Detaching](#detaching)
-    - [Creating identities in Vault](#creating-identities-in-vault)
-    - [Creating the identity base qubes](#creating-the-identity-base-qubes)
-    - [Daily usage](#daily-usage)
-    - [Managing identity qubes](#managing-identity-qubes)
-    - [Creating network qubes](#creating-network-qubes)
-    - [Managing network qubes](#managing-network-qubes)
-    - [Creating and deleting entire identities](#creating-and-deleting-entire-identities)
-
-## The ~/.risk directory
-
 Run the `risk` CLI tool once:
 ```
 master@dom0 $ risk
@@ -26,6 +9,20 @@ risk  .  Writing default configuration file to /home/user/.risk/config.ini
 At the root `~/.risk/`, the `config.ini` file stores all options with `risk config` commands.
 At this point you should have read the [software setup](./Software-Setup) page for various configurations,
 which also serves as a small intro to the tool. 
+
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+    - [Attaching devices to the vault](#attaching-devices-to-the-vault)
+        - [Attaching](#attaching)
+        - [Detaching](#detaching)
+    - [Creating identities in Vault](#creating-identities-in-vault)
+    - [Creating the identity base qubes](#creating-the-identity-base-qubes)
+    - [Daily usage](#daily-usage)
+    - [Managing identity qubes](#managing-identity-qubes)
+    - [Creating and deleting entire identities](#creating-and-deleting-entire-identities)
+    - [Creating network qubes](#creating-network-qubes)
+    - [Managing network qubes](#managing-network-qubes)
 
 ## Attaching devices to the vault
 
@@ -151,16 +148,13 @@ risk  .  Creating qubes for identity PrimeWizard
 ```
 
 The command above will create some qubes only if their required settings are 
-either set in the configuration file, or if they are provided as command flags.
-Some values have defaults, such as the name of Whonix templates, and this is why
-the command ran without interrupting.
-
+either set in the configuration file, or if they are provided as command flags:
 - All qubes created for this identity will be of orange color (until further change).
 - All qubes created will be prefixed with `PrimeWizard`, eg. `PrimeWizard-vpn`.
-- We created a new and dedicated Tor gateway, used by all machines of the identity (until further change.
+- We created a new and dedicated Tor gateway, used by all machines of the identity (until further change).
 - We also created an AppVM marked template for dispVMs, based on the default `WHONIX_WS_TEMPLATE` setting.
 
-We can as quickly delete all the qubes and their related settings for the identity:
+We can also very quickly delete all these qubes and their related settings for the identity:
 ```
 master@dom0 $ risk identity nake PrimeWizard
 risk [W] Stopping machines of identity PrimeWizard
@@ -244,10 +238,32 @@ qvm-prefs identity-dev netvm None
 qvm-tags identity-dev del PrimeWizard
 ```
 
+## Creating and deleting entire identities
+
+We have seen how to:
+1) Create an identity in the vault qube, with its GPG/SSH/pass credentials and related stores.
+2) Create some qubes to be used by this identity, such as browsers and TOR gateways.
+3) Add some existing qubes to this set of identity qubes (by tagging/changing their netvm)
+
+The steps 1) and 2) can be condensed into a single command:
+```
+master@dom0 $ risk identity create Witcher
+```
+Exploring the command (with `--help` or with completions), you will see that:
+- The command accepts all positional arguments and flags of the `risks identity create` command in vault.
+- In addition, it accepts all flags of the `risk identity equip` command, that you've seen above.
+
+Use the identity as you wish.
+
+You can then delete the identity in the vault, and all its associated qubes with a single command:
+```
+master@dom0 $ risk identity delete Witcher
+master@dom0 $ risk identity delete Witcher --backup  # Also delete the backup in vault if it exists.
+```
+
 ## Creating network qubes
 
 
 ## Managing network qubes
 
 
-## Creating and deleting entire identities
