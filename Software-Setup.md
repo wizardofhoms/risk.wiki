@@ -7,9 +7,17 @@ This setup has several goals:
 
 This way, users can make use either of builtin/standard qubes/templates for identities, or custom ones.
 
+Upon first use of the tool, run `risk` CLI once:
+```bash
+master@dom0 $ risk
+risk  .  Creating RISK directory in /home/user/.risk
+risk  .  Writing default configuration file to /home/user/.risk/config.ini
+```
+
 Most of the setup steps below are performed with the `risk config` command.
 The configuration file is created the first time `risk` is ran, and is located in `~/.risk/config.ini`.
 You can either edit it in place, or use the `config` command to query and change it.
+
 
 ## General Dom0 Setup
 
