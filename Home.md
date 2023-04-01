@@ -7,11 +7,18 @@ instructions are reproduced in the documentation, it will be mentioned when the 
 
 ------
 
-* [Software used](./Software-Used)
-* [Components workflow](./Components-Workflow)
-* [Installation](./Installation)
+### [Software used](./Software-Used)
+### [Installation](./Installation)
+### Usage
 * [Setup](./Software-Setup)
-* [Usage tutorial](./Usage-Tutorial)
+* [Managing devices](./Managing-Devices)
+* [Identities & Qubes](./Identities-&-Qubes)
+* [Network qubes](./Network-Qubes)
+* [Web browsing](./Web-Browsing)
 * [Additional workflows](./Additional-Workflows)
-* [Command-line API](./Command-Line-API)
-* [Development](./Development)
+### [Command-line API](./Command-Line-API)
+### [Development](./Development)
+* [Installing bashly](./Development#Installing-bashly)
+* [Code base](./Development#Code-base)
+* [Development workflow](./Development#development-workflow-adding-commands)
+

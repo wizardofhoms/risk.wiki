@@ -14,7 +14,7 @@ You can either edit it in place, or use the `config` command to query and change
 ## General Dom0 Setup
 
 We first deal with settings related to terminal emulators and shells to use in dom0 and qubes commands:
-```
+```bash
 # Dom0
 risk config set DOM0_SHELL zsh          # Default: bash
 risk config set DOM0_TERMINAL alacritty # Default: xterm
@@ -31,7 +31,7 @@ The following section is used to tell `risk` which devices/partitions should be 
 `risk hush attach/detach` or `risk backup attach/detach`, as well as other related settings.
 
 We first set the name our vault VM (assuming its name is `vault` here):
-```
+```bash
 risk config set VAULT_VM vault
 ```
 
@@ -43,7 +43,7 @@ For the following example, we assume that:
 - The backup device is `sys-usb:sdb1`.
 
 We first set those values as our defaults:
-```
+```bash
 risk config set SDCARD_BLOCK sys-usb:sda1
 risk config set BACKUP_BLOCK sys-usb:sdb1
 ```
@@ -52,7 +52,7 @@ This way, running `risk hush attach` without arguments will automatically attemp
 The last setting we configure is `AUTO_MOUNT_HUSH`. If `True`, `true` or `yes`, when using `risk hush attach`,
 the CLI will automatically run `risks hush mount` in the vault VM, spawning a terminal for you to enter
 the hush device password.
-```
+```bash
 risk config set AUTO_MOUNT_HUSH true
 ```
 
@@ -64,7 +64,7 @@ Those include the templates from which create new qubes, browser qubes, gateways
 ### Gateways
 
 First setting the Tor gateways and workstations:
-```
+```bash
 # Templates
 risk config set WHONIX_WS_TEMPLATE whonix-ws-16         # Workstation, with browsers.
 risk config set WHONIX_GW_TEMPLATE whonix-gw-16         # Gateway, with routers.
@@ -74,7 +74,7 @@ risk config set WHONIX_WS anon-whonix
 ```
 
 If using VPN qubes, we can also set the following values:
-```
+```bash
 risk config set VPN_TEMPLATE template-mullvad                       # This is a qubes-task template
 risk config set VPN_VM mullvad                                      # When cloning VPN from an existing AppVM
 risk config set DEFAULT_VPN_CONF /rw/config/vpn/vpn-client.conf     # qubes-task VPN config path is this one.
@@ -86,7 +86,7 @@ Overriding these values is possible when using some `risk` commands, as will be 
 
 The same types of settings apply to our browsing VMs, including the `split-browser` backend,
 which is needed by the `risk url` (bookmark management commands) and related functionality.
-```
+```bash
 risk get SPLIT_BROWSER
 risk get SPLIT_BROWSER_TEMPLATE
 ```
@@ -100,14 +100,14 @@ The `risks` CLI behaves as follows when creating identities:
 
 Accordingly, you might have an existing and working split-browser AppVM, ideally one that is dedicated
 only to identities managed by `risks` (the bookmarks file will be regularly written/removed to/from the vault).
-```
+```bash
 # Split-browser backend
 risk config set SPLIT_BROWSER split-backend
 ```
 
 Alternatively, if you followed the [split-browser install instructions](./Installation#split-browser), you should have a template 
 set up for split-browser clients/backends. Supposing the template for the backend is named `template-split-backend`:
-```
+```bash
 risk config set SPLIT_BROWSER_TEMPLATE template-split-backend
 ```
 

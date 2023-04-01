@@ -1,9 +1,13 @@
 
 ### [Software used](./Software-Used)
 ### [Installation](./Installation)
-### [Setup](./Software-Setup)
-### [Usage tutorial](./Usage-Tutorial)
-### [Additional workflows](./Additional-Workflows)
+### Usage
+* [Setup](./Software-Setup)
+* [Managing devices](./Managing-Devices)
+* [Identities & Qubes](./Identities-&-Qubes)
+* [Network qubes](./Network-Qubes)
+* [Web browsing](./Web-Browsing)
+* [Additional workflows](./Additional-Workflows)
 ### [Command-line API](./Command-Line-API)
 ### [Development](./Development)
 * [Installing bashly](./Development#Installing-bashly)
