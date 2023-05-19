@@ -81,7 +81,7 @@ Then, install the corresponding Split-browser packages (use either `dnf install`
 
 To install qubes-task (a template manager in dom0), we need to perform some manual installation.
 (Since at some point qubes-task might end up in `qubes-repo-contrib`, check [here](https://qubes.3isec.org/tasks.html) if there is an
-easier installation process than the one described below).
+easier installation process than the one described below). 
 
 The following is taken from the linked qubes-task documentation:
 

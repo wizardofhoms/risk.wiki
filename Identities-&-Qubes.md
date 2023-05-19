@@ -14,6 +14,9 @@ The `risk` tool is able to create identities in the vault and the qubes they wil
 However, for the purpose of illustrating how to equip an existing vault identity, we first
 show how to create an identity in the vault **from dom0 risk**, but without any of the qubes.
 
+**Please make sure that you prepared and plugged the devices used for identity storage !
+If you did not, first go through the [risk documentation](https://github.com/wizardofhoms/risks/wiki), and perform the required setup.**
+
 Note that the following command is equivalent to its `risks` vault [counterpart](https://github.com/wizardofhoms/risks/wiki/Usage-Tutorial#creating-an-identity), but with
 an added `--vault-only` flag to skip creation of identity qubes. The following will create:
 - An identity `PrimeWizard` in the vault.
@@ -100,15 +103,23 @@ risk identity equip --clone-gw-from sys-whonix  # Clone sys-whonix and use it as
 ## Daily usage
 
 The most practical and simple workflow for everything from starting, 
-using and to stopping an identity and closing devices is this:
+using and stopping an identity, and finally closing devices is this:
 ```bash
+# Attach the hush device to the vault qube.
 risk hush attach
+# Open the identity GPG keyring and its builtin tombs (SSH/Pass,etc)
 risk identity start PrimeWizard
+
+# ...
 # Use primewizard either through its VMs, vault stuff, etc...
+# ...
+
+# Done with primewizard work, shutdowns all running qubes 
+# belonging to the identity, closes the identity in vault.
 risk identity stop
-# Shutdowns all running qubes of the identity, closes the identity in vault ...
+
+# Cryptsetup-closes and unmounts the hush device from the vault qube.
 risk hush detach
-# Unmounts the hush device ...
 ```
 
 ## Managing identity qubes
@@ -175,7 +186,7 @@ master@dom0 $ risk identity create Witcher
 ```
 Exploring the command (with `--help` or with completions), you will see that:
 - The command accepts all positional arguments and flags of the `risks identity create` command in vault.
-- In addition, it accepts all flags of the `risk identity equip` command, that you've seen above.
+- It also accepts all flags of the `risk identity equip` command, that you've seen above.
 
 Use the identity as you wish.
 
