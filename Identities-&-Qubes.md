@@ -1,12 +1,12 @@
 
-# Table of Contents
 
-- [Table of Contents](#table-of-contents)
-    - [Creating identities in Vault](#creating-identities-in-vault)
-    - [Creating the identity base qubes](#creating-the-identity-base-qubes)
-    - [Daily usage](#daily-usage)
-    - [Managing identity qubes](#managing-identity-qubes)
-    - [Creating and deleting entire identities](#creating-and-deleting-entire-identities)
+## Summary
+
+- [Creating identities in Vault](#creating-identities-in-vault)
+- [Creating the identity base qubes](#creating-the-identity-base-qubes)
+- [Daily usage](#daily-usage)
+- [Managing identity qubes](#managing-identity-qubes)
+- [Creating and deleting entire identities](#creating-and-deleting-entire-identities)
 
 ## Creating identities in Vault
 
@@ -165,9 +165,9 @@ qvm-tags identity-dev del PrimeWizard
 ## Creating and deleting entire identities
 
 We have seen how to:
-1) Create an identity in the vault qube, with its GPG/SSH/pass credentials and related stores.
-2) Create some qubes to be used by this identity, such as browsers and TOR gateways.
-3) Add some existing qubes to this set of identity qubes (by tagging/changing their netvm)
+1.) Create an identity in the vault qube, with its GPG/SSH/pass credentials and related stores.
+2.) Create some qubes to be used by this identity, like browsers and TOR gateways.
+3.) Add some existing qubes to this set of identity qubes (by tagging/changing their netvm)
 
 The steps 1) and 2) can be condensed into a single command:
 ```bash

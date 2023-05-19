@@ -3,7 +3,7 @@ Now that all components and templates are installed, we can now set up our `risk
 This setup has several goals:
 - Tell `risk` which templates and qubes should be used by commands.
 - Tell `risk` which devices we should use as vaults and backup mediums by default.
-- Set up various other things such as terminal and shells to use for commands.
+- Set up various other things, like terminals and shells to use for commands.
 
 This way, users can make use either of builtin/standard qubes/templates for identities, or custom ones.
 
@@ -35,7 +35,7 @@ risk config set VM_TERMINAL alacritty   # Default: xterm
 ## Vault & devices Setup (RISK config)
 
 We have a working [vault installation](https://github.com/wizardofhoms/risks/wiki/Installation) by now, with at least a dedicated hush device, and optionally a backup device.
-The following section is used to tell `risk` which devices/partitions should be used when running commands such as
+The following section is used to tell `risk` which devices/partitions should be used when running commands like
 `risk hush attach/detach` or `risk backup attach/detach`, as well as other related settings.
 
 We first set the name our vault VM (assuming its name is `vault` here):

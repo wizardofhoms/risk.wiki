@@ -1,15 +1,4 @@
 
-Upon first use of the tool, run `risk` CLI once:
-```bash
-master@dom0 $ risk
-risk  .  Creating RISK directory in /home/user/.risk
-risk  .  Writing default configuration file to /home/user/.risk/config.ini
-```
-
-At the root `~/.risk/`, the `config.ini` file stores all options with `risk config` commands.
-At this point you should have read the [software setup](./Software-Setup) page for various configurations,
-which also serves as a small intro to the tool. 
-
 
 ## Attaching
 Before creating and using identities we open our hush device in the vault.

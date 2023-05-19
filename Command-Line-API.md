@@ -53,12 +53,13 @@
 ## Qube
 `risk qube` - Manage qubes (identity settings, update/enable/disable, etc)
 ```
-  add       Tag an existing VM as belonging to the active identity, and change its netVM if one is already set
-  delete    Delete a VM belonging to the current identity
-  enable    Enable an identity VM to autostart
-  disable   Disable an identity VM to autostart
-  update    Update one or more VM templates, by name patterns or filters
-  list      Show all qubes belonging to the active identity
+  add           Tag an existing VM as belonging to the active identity, and change its netVM if one is already set
+  delete        Delete a VM belonging to the current identity
+  enable        Enable an identity VM to autostart
+  disable       Disable an identity VM to autostart
+  dist-upgrade  Upgrade the distribution of a Qube template
+  update        Update one or more VM templates, by name patterns or filters
+  list          Show all qubes belonging to the active identity
 ```
 
 ## VPN
