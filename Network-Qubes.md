@@ -85,6 +85,30 @@ risk  .  Done transfering VPN client configuration to VM
 
 ### Adding a existing VPN to the network chain
 
+Likewise, you can add an existing VPN/gateway qube to the list of identity gateways,
+while optionally performing some of the steps/actions outlined above. This command
+might prompt you to confirm your actions if the target qube already belongs to another
+identity, or if its network VM itself belongs to another identity.
+```bash
+master@dom0 $ risk vpn add existing-vpn 
+risk  .  Qube is networked, updating its network VM.
+risk  .  Setting network VM to pw-tor
+risk (*) Successfully added lightsail-frankfurt as identity gateway
+
+# Additional config steps can be simultaneously performed
+master@dom0 $ risk vpn add existing-vpn --config-in disp1923 --enable
+...
+```
+
+The default `risk qube add` command also works if the argument qube provides network:
+it will be treated as a gateway, and internally, the command will execute `vpn add`.
+```bash
+master@dom0 $ risk qube add existing-vpn 
+risk  .  VM 'existing-vpn' provides network: treating it as a gateway qube.
+...
+```
+
+
 ## Managing network qubes
 
 Like other identity qubes, gateways can be managed and deleted with `risk`.
